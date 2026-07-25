@@ -7,6 +7,7 @@ const { listLeaderElectionModes, runLeaderElectionObservabilityLab } = require("
 const { listMutualExclusionModes, runMutualExclusionObservabilityLab } = require("./adapters/mutual-exclusion-adapter");
 const { listPhysicalTimeModes, runPhysicalTimeObservabilityLab } = require("./adapters/physical-time-adapter");
 const { listVectorClocksModes, runVectorClocksObservabilityLab } = require("./adapters/vector-clocks-adapter");
+const { listConsistencyModelsModes, runConsistencyModelsObservabilityLab } = require("./adapters/consistency-models-adapter");
 
 const labs = [
   {
@@ -98,6 +99,16 @@ const labs = [
     defaultMode: "pc3-ready-happy-path",
     modes: listCoordinationIntegrationModes,
     run: runCoordinationIntegrationObservabilityLab
+  },
+  {
+    id: "consistency-models",
+    session: 32,
+    title: "Modelos de consistencia: fuerte, eventual y causal",
+    purpose: "Diferenciar la consistencia por operación en AURA, mitigando stale reads y ordenando cadenas de eventos causales.",
+    relationship: "Continúa las Sesiones 28/29 de coordinación y prepara el análisis de partición de red bajo CAP/PACELC.",
+    defaultMode: "strong-consistency",
+    modes: listConsistencyModelsModes,
+    run: runConsistencyModelsObservabilityLab
   }
 ];
 
